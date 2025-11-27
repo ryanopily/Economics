@@ -2,12 +2,18 @@ package com.ryansmarcil.economics;
 
 import java.util.UUID;
 
+/**
+ * Represents a payment being offered for a product
+ */
 public class Exchange
 {
+	/** UUID of the product **/
 	public final UUID productUUID;
+	
+	/** UUID of the payment **/
 	public final UUID paymentUUID;
 	
-	public Exchange(final UUID productUUID, final UUID paymentUUID)
+	Exchange(final UUID productUUID, final UUID paymentUUID)
 	{
 		this.productUUID = productUUID;
 		this.paymentUUID = paymentUUID;

@@ -53,7 +53,6 @@ public final class EconomyTest
 		public void createProduct(final Economy.Error error) 
 		{
 			this.isFailed = true;
-			System.out.println("test");
 		}
 		
 		@Override

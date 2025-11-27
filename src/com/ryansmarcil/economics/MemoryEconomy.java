@@ -35,7 +35,7 @@ public class MemoryEconomy implements Economy
 	
 	public boolean addObserver(final Observer observer)
 	{
-		if(observer != null)
+		if(observer != null && observerList.contains(observer) == false)
 		{
 			observerList.add(observer);
 			return true;
@@ -302,6 +302,22 @@ public class MemoryEconomy implements Economy
 		return supplyLimit == null || supplyLimit.contains(quantity);
 	}
 	
+	public Optional<Limit> getSupplyLimit(final String productName)
+	{
+		final Map<String, Limit> productControls = this.limitMap.get(productName);
+		if(productControls == null || productControls.containsKey(productName) == false)
+		{
+			this.error = Economy.Error.INVALID_PRODUCT_NAME;
+		}
+		else 
+		{
+			final Limit limit = productControls.get(productName);
+			return Optional.<Limit>of(limit);
+		}
+		
+		return Optional.<Limit>empty();
+	}
+	
 	public boolean deleteSupplyLimit(final String productName)
 	{
 		final Map<String, Limit> productControls = this.limitMap.get(productName);
@@ -357,6 +373,27 @@ public class MemoryEconomy implements Economy
 		
 		final Limit demandLimit = productControls.get(paymentName);
 		return demandLimit == null || demandLimit.contains(quantity);
+	}
+	
+	public Optional<Limit> getDemandLimit(String productName, String paymentName)
+	{
+		final Map<String, Limit> productControls = this.limitMap.get(productName);
+		
+		if(productControls == null)
+		{
+			this.error = Economy.Error.INVALID_PRODUCT_NAME;
+		}
+		else if(productControls.containsKey(paymentName) == false)
+		{
+			this.error = Economy.Error.INVALID_PAYMENT_NAME;
+		}
+		else
+		{
+			final Limit limit = productControls.get(paymentName);
+			return Optional.<Limit>of(limit);
+		}
+		
+		return Optional.<Limit>empty();
 	}
 	
 	public boolean deleteDemandLimit(final String productName, final String paymentName)
